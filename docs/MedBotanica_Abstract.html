@@ -1,0 +1,245 @@
+<title>MedBotanica Abstract</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Times+New+Roman:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap">
+
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #111111;
+    --muted: #444444;
+    --border: #cccccc;
+    --max-w: 720px;
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1a1a1a;
+      --fg: #e8e8e8;
+      --muted: #aaaaaa;
+      --border: #555555;
+      color-scheme: dark;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #1a1a1a;
+    --fg: #e8e8e8;
+    --muted: #aaaaaa;
+    --border: #555555;
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 12pt;
+    line-height: 1.6;
+    margin: 0;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .page {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 2.5cm max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+
+  .doc-title {
+    font-size: 14pt;
+    font-weight: bold;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 10px;
+  }
+
+  .meta-block {
+    text-align: center;
+    font-size: 11pt;
+    line-height: 1.8;
+    margin-bottom: 12px;
+  }
+
+  .meta-block strong {
+    font-weight: bold;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1.5px solid var(--fg);
+    margin: 14px 0 20px;
+  }
+
+  .section-heading {
+    font-size: 12pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-top: 20px;
+    margin-bottom: 8px;
+  }
+
+  .section-body {
+    text-align: justify;
+    margin: 0;
+    font-size: 12pt;
+  }
+
+  .signature-block {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .sig-line {
+    font-size: 11pt;
+  }
+
+  .sig-line .sig-underline {
+    display: inline-block;
+    width: 220px;
+    border-bottom: 1px solid var(--fg);
+    margin-left: 4px;
+    vertical-align: bottom;
+  }
+
+  .sig-row {
+    display: flex;
+    gap: 60px;
+    flex-wrap: wrap;
+  }
+
+  .placeholder {
+    color: #c0392b;
+    font-style: italic;
+    font-family: 'Inter', sans-serif;
+    font-size: 10pt;
+  }
+
+  .print-hint {
+    font-family: 'Inter', sans-serif;
+    font-size: 10pt;
+    color: var(--muted);
+    background: #fff8e1;
+    border: 1px solid #ffe082;
+    border-radius: 4px;
+    padding: 8px 12px;
+    margin-bottom: 24px;
+    color: #7a5c00;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .print-hint {
+      background: #3a2d00;
+      border-color: #856200;
+      color: #ffd54f;
+    }
+  }
+  :root[data-theme="dark"] .print-hint { background: #3a2d00; border-color: #856200; color: #ffd54f; }
+
+  @media print {
+    .print-hint { display: none; }
+    body { background: white; color: black; }
+    .page { padding: 2cm; }
+  }
+
+  @media (max-width: 480px) {
+    .doc-title { font-size: 12pt; }
+    .sig-row { gap: 20px; }
+    .sig-line .sig-underline { width: 140px; }
+  }
+</style>
+
+<div class="page">
+
+  <div class="print-hint">
+    Fill in the red placeholder fields before printing. Use Ctrl+P (or browser print) to save as PDF.
+  </div>
+
+  <div class="doc-title">MedBotanica: AI-Powered Herbal Plant Identification App</div>
+
+  <div class="meta-block">
+    <strong>Students:</strong>
+    <span class="placeholder">[Your Full Name] ([Roll No.])</span>
+    and
+    <span class="placeholder">[Teammate Full Name] ([Roll No.])</span>
+    <br>
+    <strong>Project Guide:</strong>
+    <span class="placeholder">[Guide Name and Designation]</span>
+    <br>
+    <span class="placeholder">[Department / Programme], [Institution Name]</span>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section-heading">Abstract</div>
+  <p class="section-body">
+    MedBotanica is an Android mobile application designed to identify medicinal and herbal plants
+    through smartphone photographs. The system allows users to capture or upload a photo of any plant
+    leaf, which is then processed by an AI vision model to identify the plant and retrieve detailed
+    information from a curated dataset. The result includes the plant's common name, scientific species,
+    botanical family, geographical region, and its medicinal, herbal, and Ayurvedic uses. The
+    application is built using React Native for the Android mobile frontend, FastAPI for the backend
+    server, and MongoDB for data storage and user history. Plant identification is performed by the
+    Google Gemini API (Gemini 3.5 Flash-Lite model), which analyses the submitted image and returns structured plant
+    information. The backend also maintains a curated JSON dataset of herbal plants that is matched
+    against the model's output to provide enriched details sourced from verified Ayurvedic and
+    botanical references. The goal of MedBotanica is to create a lightweight, accessible tool that
+    bridges traditional herbal knowledge with modern AI technology, putting accurate plant
+    identification into the hands of anyone with a smartphone.
+  </p>
+
+  <div class="section-heading">Current Progress</div>
+  <p class="section-body">
+    We designed the overall system architecture, defined the database schema, and built a structured
+    plant dataset with detailed captions and metadata for multiple species. A BLIP-2 vision-language
+    model (Salesforce/blip2-flan-t5-xl) was fine-tuned on a dataset of over 123 herbal plant images
+    using Google Colab as a research baseline to understand the data requirements and model behaviour.
+    The React Native mobile application was developed with screens for Splash, Login, Register, and
+    Home, featuring camera capture and image gallery upload capabilities connected to a FastAPI backend
+    via a REST API. The backend was implemented with JWT-based user authentication, image upload
+    handling, MongoDB integration using the Beanie ODM, and a prediction endpoint. Each team member
+    contributed individual plant JSON data entries covering species such as Amruthaballi
+    (<em>Tinospora cordifolia</em>), Bamboo (<em>Bambusa arundinacea</em>), Lemongrass
+    (<em>Cymbopogon citratus</em>), Neem (<em>Azadirachta indica</em>), Aloe Vera (<em>Aloe
+    barbadensis</em>), Chili, Coriander, Betel Nut, Doddapatre, Caricature plant, and others, with
+    captions, medicinal uses, and source references.
+  </p>
+
+  <div class="section-heading">Plan for the Next Semester</div>
+  <p class="section-body">
+    In the next semester, we will upgrade the AI plant-identification model from the self-hosted
+    BLIP-2 to the Google Gemini 3.5 Flash-Lite model through the Gemini API, which provides significantly more accurate
+    zero-shot plant identification without requiring local GPU resources. We will integrate Gemini's
+    multimodal capability to analyse plant leaf images and return structured JSON output including the
+    plant name, species, family, region, and medicinal uses, matched against an expanded dataset
+    covering 50&plus; herbal species. The backend prediction pipeline in FastAPI will be rewritten to
+    call the Gemini API, parse its response, enrich it from the master plant dataset, and persist the
+    detection record in MongoDB for user history. On the mobile side, we will add a dedicated Result
+    Screen that presents identified plant details across tabs for Ayurvedic uses, herbal remedies, and
+    geographic distribution. We also plan to implement user scan history, offline caching of frequently
+    identified plants, a plant browsing and search feature, and deploy the backend on a cloud server
+    for public access. The final deliverable will be a fully functional Android application ready for
+    demonstration and evaluation.
+  </p>
+
+  <div class="signature-block">
+    <div class="sig-row">
+      <div class="sig-line">
+        Student Signatures : <span class="sig-underline">&nbsp;</span>
+      </div>
+      <div class="sig-line">
+        <span class="sig-underline">&nbsp;</span>
+      </div>
+    </div>
+    <div class="sig-line">
+      Guide Signature : <span class="sig-underline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+      &nbsp;&nbsp;&nbsp;&nbsp;Date : <span class="sig-underline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+    </div>
+  </div>
+
+</div>

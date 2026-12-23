@@ -1,0 +1,67 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Server runtime uploads
+server/uploads/*
+!server/uploads/.gitkeep
+
+# Model weights (over GitHub's 100 MB limit)
+ml/blip-baseline/fine_tuned_blip_herbal_plants_fixed3/
+ml/blip-baseline/*.zip
+*.safetensors
+*.bin
+
+# Node / React Native
+node_modules/
+.bundle/
+*.log
+.metro-health-check*
+
+# Android build output
+mobile/android/.gradle/
+mobile/android/build/
+mobile/android/app/build/
+mobile/android/local.properties
+*.apk
+*.aab
+
+# iOS build output
+mobile/ios/Pods/
+mobile/ios/build/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+
+# Python virtual environment
+server/.venv/
+server/venv/
+
+# Android signing credentials
+*.keystore
+*.jks
+
+# Private IDE files
+.idea/
+
+# Local environment files
+mobile/.xcode.env.local
+
+# Temporary files
+*.log
+.DS_Storedocs/reference/TalkMateAI_Abstract_FINAL.pdf
+mobile/android/app/debug.keystore
+docs/reference/TalkMateAI_Abstract_FINAL.pdf
+dataset/contributions/

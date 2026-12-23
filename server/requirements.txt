@@ -1,0 +1,15 @@
+fastapi
+uvicorn[standard]
+beanie
+pymongo
+pydantic
+pydantic-settings
+email-validator
+python-dotenv
+python-jose[cryptography]
+passlib[bcrypt]
+python-multipart
+pillow
+aiofiles
+google-genai
+boto3         # optional, S3
